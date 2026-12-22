@@ -70,16 +70,68 @@ h2{font-size:35px}#tabs{gap:0}#tabs button{font-size:13px}
 footer{padding:32px 4%}footer b{font-size:25px}
 }
 @media(max-width:360px){header b{font-size:20px}header .row{gap:8px!important}h1{font-size:41px}}
+#spot{display:flex;gap:6px;width:auto;padding:0 15px;left:76%;border-radius:30px;font:14px Arial;background:#240d0799}
+#spot svg{width:20px}
+#atelier{width:min(1140px,96vw);max-width:96vw;max-height:96dvh;background:radial-gradient(ellipse at 22% 42%,#fff8e9,#f8e7d6 55%,#f6e7dd);color:#451a15;overscroll-behavior:contain}
+body:has(#atelier[open]){overflow:hidden}
+.exit{position:absolute;top:9px;right:12px;width:44px;height:44px;z-index:4;font:34px Arial}
+.studio{display:grid;grid-template-columns:56% 44%;align-items:center;padding:3%}
+.stage{text-align:center}
+.orb{position:relative;margin:auto;width:min(100%,70vh);aspect-ratio:1}
+.orb:after{content:"";position:absolute;width:83%;height:8%;bottom:-3%;left:8%;background:radial-gradient(ellipse,#4d281a55,transparent 70%);filter:blur(6px);pointer-events:none}
+#object3d{position:relative;z-index:1;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#object3d:active{cursor:grabbing}
+.turn,.bottomline,.parts,.spreadline{display:flex;align-items:center;justify-content:space-between}
+.turn{justify-content:center;gap:15px;margin-top:10px;font:italic 16px P}
+.turn button{font:24px Arial;width:44px;height:40px}
+.story{padding:6% 10% 4% 7%}
+.story h2{font:normal clamp(39px,4.2vw,66px)/1.02 P;letter-spacing:-.04em;margin:20px 0}
+#note{color:#664c39;font-size:15px;min-height:52px}
+.parts{gap:5px;margin:16px 0}
+.parts button{border:1px solid #64251966;padding:11px 0;flex:1;font-size:13px}
+.parts button[aria-pressed=true],.go{background:#52141a;color:#fff5eb}
+.spreadline{gap:14px;font-size:14px}
+#spread{padding:0;margin:0;flex:1;min-width:0;height:38px;accent-color:#621920;cursor:ew-resize}
+.bottomline{font-size:13px;margin:8px 0 16px}
+.bottomline button,.spreadline button{min-height:35px}
+.go{width:100%;padding:14px;font:19px P}
+.story .foot{font-size:11px;line-height:1.4;margin-top:13px}
+.try{display:block;border-bottom:1px solid;margin:16px 0 0;padding:8px 0}
+@media(max-width:800px){
+#spot{left:auto;right:8%;font-size:12px;height:37px;padding:0 11px}
+#atelier{max-width:100vw;width:100vw;max-height:100dvh;height:100dvh}
+.studio{display:flex;flex-direction:column;justify-content:center;min-height:100%;padding:22px 5%}
+.stage,.story{width:100%}.orb{width:min(86vw,44svh);max-width:100%}.story{padding:9px 2% 0}.turn{margin-top:3px;font-size:14px}
+.story h2{font-size:clamp(26px,7.7vw,39px);margin:9px 0 8px}
+#note{font-size:13px;min-height:42px}.parts{margin:10px 0 3px}.bottomline{margin:0 0 8px}.go{padding:11px;font-size:16px}.story .foot{font-size:10px;margin-top:8px}
+}
 </style>
 <header><nav><button id=menuopen onclick="drawer.showModal()" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M1 6h22M1 12h22M1 18h16"/></svg></button><button onclick="filter(1)">Çanta</button><button onclick="filter(2)">Ayakkabı</button><button onclick="filter(3)">Aksesuar</button></nav><b>ELYSIA<small>STORE</small></b><div class=row style="gap:20px"><button aria-label="Ara" onclick="searchNow()"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="8"/><path d="m16 16 7 7"/></svg></button><button id=saved onclick="filter(4)" aria-label="Favoriler"></button></div></header>
 <section id="elysia"><label>KIŞ KOLEKSİYONU</label><h1>Kışın <br><i>dokusu</i></h1>
 <a class="cta" href="#sec" onclick="render(0)">SEÇKİYİ KEŞFET <svg viewBox="0 0 24 24"><path d="M1 12h21m-7-7 7 7-7 7"/></svg></a>
-<button id="spot" aria-label="Düğümlü el çantasını incele" onclick="detail(7)">+</button>
+<button id="spot" aria-label="Çantayı 3D incele" onclick="openBag()"><svg viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7L12 2M2 7l10 5 10-5m-10 5v10"/></svg>3D incele</button>
 <button id="caption" onclick="detail(7)">Düğümlü El Çantası <svg viewBox="0 0 24 24"><path d="M4 20 20 4H6m14 0v14"/></svg></button></section>
 <dialog id="drawer"><button aria-label="Kapat" onclick="drawer.close()">×</button><label>ELYSIA STORE</label><button onclick="drawer.close();filter(0)">Kış seçkisi</button><button onclick="drawer.close();filter(1)">Çanta</button><button onclick="drawer.close();filter(2)">Ayakkabı</button><button onclick="drawer.close();filter(3)">Aksesuar</button><button onclick="drawer.close();filter(4)">Favorilerim</button><a href="https://www.instagram.com/elysia.storee/" target="_blank" rel="noopener">@elysia.storee ↗</a></dialog>
 <main id=sec><div class=row><h2 id=title>Kış seçkisi</h2><div id=tabs></div></div><input hidden id=find placeholder="Ürün veya renk ara" oninput="render(0,this.value)"><div id=list></div></main>
 <footer><b>ELYSIA<small>STORE</small></b><i style="font:italic 24px P">Details That Define You</i><a href="https://www.instagram.com/elysia.storee/" target="_blank" rel="noopener">@elysia.storee ↗</a></footer><div class="credits">Licina Digital &nbsp; · &nbsp; Konsept mağaza &nbsp; · &nbsp; Görseller temsilidir.</div>
 <dialog id=modal><button id=close aria-label="Kapat" onclick="modal.close()">×</button><div id=inside></div></dialog>
+<dialog id="atelier" aria-label="Düğümlü El Çantası 3D inceleme">
+<button class="exit" aria-label="Vitrini kapat" onclick="atelier.close()">×</button>
+<div class="studio">
+<div class="stage">
+<div class="orb"><canvas id="object3d" aria-label="3D çanta. Döndürmek için sürükleyin veya ok tuşlarını kullanın." tabindex="0"></canvas></div>
+<div class="turn"><button aria-label="Sola döndür" onclick="turnBy(-.52)">←</button><i>Çevirmek için sürükleyin</i><button aria-label="Sağa döndür" onclick="turnBy(.52)">→</button></div>
+</div>
+<div class="story">
+<label>ELYSIA STORE &nbsp; / &nbsp; 3D</label>
+<h2 id="piece">Düğümlü El Çantası</h2>
+<p id="note" aria-live="polite"></p>
+<div class="parts"><button>Gövde</button><button>Sap</button><button>Kordon</button><button>Düğüm</button></div>
+<div class="spreadline"><button onclick="separate(0)">Birleştir</button><input type="range" min="0" max="100" value="0" id="spread" aria-label="Parçaları ayır"><button onclick="separate(100)">Ayır</button></div>
+<div class="bottomline"><button id="restore" onclick="resetBag()">↺ Baştan</button><button id="narrate" aria-label="Sesli anlatım" aria-pressed="false">Sesli anlatım · Kapalı</button></div>
+<button class="go" onclick="atelier.close();detail(7)">Ürünü incele &nbsp; ↗</button>
+<p class="foot">Tek fotoğraftan modellenmiştir. Yan ve arka yüzler temsilidir.</p>
+</div></div></dialog>
 <script>
 const items=[['Büzgülü El Çantası','Bordo',1,'Büzgülü gövde, kısa sap ve altın tonlu bağlantılar.'],['Fiyonklu Babet','Bordo / Siyah',2,'Siyah burun ve ince fiyonk, bordo gövdeye eşlik ediyor.'],['Oval Güneş Gözlüğü','Kaplumbağa deseni',3,'Oval çerçevede bal ve koyu kahve tonları.'],['Örgü Omuz Çantası','Zeytin',1,'Geniş örgü dokusu ve yuvarlak omuz askıları.'],['Klasik Loafer','Siyah',2,'Yuvarlak burunlu, alçak topuklu klasik loafer.'],['Damla Küpe','Altın tonu',3,'Işığı yakalayan iki parçalı damla formu.'],['Ekose Eldiven','Kahverengi',3,'Ekose desen ve bilekte ince tokalı kayış.'],['Düğümlü El Çantası','Zeytin yeşili',1,'Çapraz örgü, yuvarlak sap ve altın tonlu düğüm.'],['Kısa Bot','Taba',2,'Bilekte biten kesim ve krem rengi astar.']]
 const cats=['Tümü','Çanta','Ayakkabı','Aksesuar','Favoriler'],heart='<svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z"/></svg>',pic=i=>i>=6?'<figure class=look'+i+'></figure>':'<figure style="--x:'+i%3*50+'%;--y:'+(i>2?100:0)+'%"></figure>'
@@ -95,7 +147,7 @@ tabs.innerHTML=cats.slice(0,4).map((x,i)=>'<button class="'+(i===k?'on':'')+'" o
 const card=i=>{const [n,c]=items[i];return '<article><button onclick="detail('+i+')">'+pic(i)+'<h3>'+n+'</h3><p>'+c+'</p></button><button aria-label="Favori" class="'+(likes.includes(i)?'liked':'')+'" onclick="fav('+i+')">'+heart+'</button></article>'}
 
 list.innerHTML=[6,7,8,1,2,0,3,4,5].map(i=>{const [n,c,t]=items[i];return ((!k||k===t||k===4&&likes.includes(i))&&(n+' '+c+' '+cats[t]).toLocaleLowerCase('tr').includes((s||'').toLocaleLowerCase('tr')))?card(i):''}).join('')||'<p>'+(k===4?'Beğendiğiniz parçaları kalbe dokunarak kaydedin.':'Ürün bulunamadı.')+'</p>'}
-function detail(i){let [n,c,t,d]=items[i];inside.innerHTML=pic(i)+'<aside><label>'+'ELYSIA STORE'+' &nbsp; / &nbsp; 0'+(i+1)+'</label><h2>'+n+'</h2><p>'+c+'<br>'+d+'</p>'+(t===2?'<select aria-label="Numara" id=size>'+[36,37,38,39,40,41].map(x=>'<option>'+x+'</option>')+'</select>':'')+'<div id=msg><button class=cta onclick="ask('+i+')">WhatsApp mesajı hazırla ↗</button></div>'+(i>=6?'<a target=_blank rel=noopener href=https://www.instagram.com/elysia.storee/'+['p/DhOlJqkgIFs','reel/DgK4WHwA2s9','reel/DgfeBPzAF2L'][i-6]+'/>Instagram’da ürünü gör ↗</a>':'')+'</aside>';modal.showModal();modal.scrollTop=0}
+function detail(i){let [n,c,t,d]=items[i];inside.innerHTML=pic(i)+'<aside><label>'+'ELYSIA STORE'+' &nbsp; / &nbsp; 0'+(i+1)+'</label><h2>'+n+'</h2><p>'+c+'<br>'+d+'</p>'+(t===2?'<select aria-label="Numara" id=size>'+[36,37,38,39,40,41].map(x=>'<option>'+x+'</option>')+'</select>':'')+'<div id=msg><button class=cta onclick="ask('+i+')">WhatsApp mesajı hazırla ↗</button></div>'+(i>=6?(i===7?'<button class=try onclick=openBag()>3D incele ↗</button>':'')+'<a target=_blank rel=noopener href=https://www.instagram.com/elysia.storee/'+['p/DhOlJqkgIFs','reel/DgK4WHwA2s9','reel/DgfeBPzAF2L'][i-6]+'/>Instagram’da ürünü gör ↗</a>':'')+'</aside>';modal.showModal();modal.scrollTop=0}
 function ask(i){let [n,c,t]=items[i];msg.innerHTML='<textarea readonly>Merhaba, '+n+' ('+c+(t===2?', '+document.getElementById('size').value+' numara':'')+') için fiyat ve stok bilgisi alabilir miyim?</textarea><p>Demo · Mesaj gönderilmez.</p><button class=cta onclick="copyMsg(this)">Mesajı kopyala</button>';if(t===2)document.getElementById('size').onchange=()=>ask(i)}
 async function copyMsg(b){let a=document.querySelector('textarea');try{await navigator.clipboard.writeText(a.value);b.textContent='Kopyalandı'}catch{a.select();b.textContent='Metni seçip kopyalayın'}}
 modal.onclick=e=>{if(e.target===modal)modal.close()};render(0)
@@ -194,3 +246,256 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
+<script defer src="three.min.js"></script>
+<script>
+function makeBag(){
+const {PI,cos,sin,sqrt,abs,max,min,hypot}=Math,T=PI*2,V=[],G=[],N=[],M=[],F=[]
+const sub=(a,b)=>a.map((x,k)=>x-b[k]),cross=([a,b,c],[d,e,f])=>[b*f-c*e,c*d-a*f,a*e-b*d],unit=a=>a.map(x=>x/(hypot(...a)||1))
+function patch(n,m,fn,mat){
+ let start=M.length
+ for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){
+ let u=i/n,v=j/m,p=fn(u,v),k=M.length
+ V.push(...p);M.push(mat);G.push(mat===2?3:n===82?1:n===90?2:0)
+ if(i*j)F.push(k-m-2,k-m-1,k,k-m-2,k,k-1)
+ }
+ for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){
+ let k=start+i*(m+1)+j,at=x=>V.slice(x*3,x*3+3)
+ N.push(...unit(cross(sub(at(i<n?k+m+1:k),at(i?k-m-1:k)),sub(at(j<m?k+1:k),at(j?k-1:k)))))
+ }
+}
+function tube(path,r,mat=0,n=64,m=10,ref=[0,1,0]){
+ const rings=[]
+ for(let i=0;i<=n;i++){
+ let u=i/n,p=path(u),t=unit(sub(path(u+.0001),path(u-.0001))),a=unit(cross(ref,t)),b=cross(a,t)
+ rings.push(v=>p.map((x,k)=>x+r*(a[k]*cos(T*v)+b[k]*sin(T*v))))
+ }
+ patch(n,m,(u,v)=>rings[Math.round(u*n)](v),mat)
+}
+const R=.14,A=.85,B=.24,L=4*(A+B)+T*R,S=L/32
+function shape(s,z,h){
+ let d=((s+L*.25)%L+L)%L,side=Math.floor(d/(L/2)),l=d-side*L/2,sign=1-2*side,x,y
+ if(l<B){x=-A-R-h;y=-l}
+ else if((l-=B)<PI*R/2){x=-A-(R+h)*cos(l/R);y=-B-(R+h)*sin(l/R)}
+ else if((l-=PI*R/2)<2*A){x=l-A;y=-B-R-h}
+ else if((l-=2*A)<PI*R/2){x=A+(R+h)*sin(l/R);y=-B-(R+h)*cos(l/R)}
+ else{x=A+R+h;y=-B+l-PI*R/2}
+ let k=z/1.45
+ return [x*sign*(1-.055*k+.016*sin(PI*k)),y*sign*(1-.36*k+.09*sin(PI*k)),z-.052*k*k*(1-x*x)]
+}
+patch(200,16,(u,v)=>shape(L*u,v*1.45,-.012),1)
+for(let dir of [-1,1])for(let i=0;i<32;i++){
+ let base=S*i
+ patch(108,6,(u,v)=>{
+ let w=(v-.5)*.98,z=1.45*u,s=base+dir*z+w*S
+ let wave=cos(PI*(2*z/S+dir*w))*dir
+ return shape(s,z,.015+.004*Math.tanh(4*wave)+.0018*(1-4*w*w)-.006*Math.pow(2*w,8))
+ },i%3===0?3:0)
+}
+for(let z of [0,1.45])tube(t=>shape(L*t,z,.005),.022,0,180,10,[0,0,1])
+patch(180,3,(u,v)=>shape(L*u,0,-.01).map(x=>x*(1-v)),1)
+patch(180,4,(u,v)=>shape(L*u,1.45,-.014).map((x,k)=>k===2?x-.08*v:x*(1-v)),1)
+tube(t=>[-.455*cos(PI*t),.07,1.4+.69*sin(PI*t)],.048,0,82,18)
+for(let d of [-1,1]){
+ tube(t=>[d*.69+.092*cos(T*t),-.321,1.224+.092*sin(T*t)],.026,0,48,12)
+ patch(36,2,(u,v)=>[d*.69+.074*v*cos(T*u),-.317,1.224+.074*v*sin(T*u)],1)
+ for(let j=0;j<3;j++)tube(t=>[d*(.69-.49*t),-.337-.113*t+.014*sin(T*(4*t+j/3)),1.224-.13*sin(t*1.58)+.014*cos(T*(4*t+j/3))],.021,0,90,7)
+ tube(t=>[d*(.112+.119*cos(t*T)),-.463+.014*sin(t*T),1.096+.056*sin(T*t)*(1+.46*cos(T*t))],.017,2,55,12)
+}
+for(let j=-1;j<=1;j++)tube(t=>[j*.032+.025*cos(T*t),-.468+.046*sin(T*t),1.095+.057*cos(T*t)],.019,2,36,12,[1,0,0])
+return {G:new Uint8Array(G),V:new Float32Array(V),N:new Float32Array(N),M:new Uint8Array(M),F:new Uint32Array(F)}
+}
+function renderBag(mesh,ang,size,tilt=.13,spread=0,focus=-1,hit=null){
+const {V,N,M,F,G}=mesh,{sin,cos,abs,max,min,sqrt}=Math,c=cos(ang),s=sin(ang),q=sin(tilt),p=cos(tilt),W=size,H=size,Z=new Float32Array(W*H).fill(-10),out=new Uint8ClampedArray(W*H*4),points=new Float32Array(V.length*2)
+for(let i=0;i<M.length;i++){
+ let g=G[i],k=i*3,j=k*2,xx=V[k],yy=V[k+1]-(focus<0?[0,0,.51,1.14][g]*spread:[0,.07,-.39,-.46][g]),x=c*xx-s*yy,y=s*xx+c*yy,z=V[k+2]-(focus<0?1.04+spread*(g===1?-.28:.24):[.72,1.74,1.16,1.096][g]),depth=-y*p+z*q,scale=W*(focus<0?.409-.092*spread:[.42,.8,.59,1.75][g])*(1+.05*depth)
+ points[j]=(W/2+x*scale);points[j+1]=H/2-(z*p+y*q)*scale;points[j+2]=depth
+ let a=c*N[k]-s*N[k+1],b=s*N[k]+c*N[k+1],h=N[k+2],d=-b*p+h*q
+ if(d<0){a=-a;b=-b;h=-h;d=-d}
+ let l=max(0,-.52*a-.53*b+.67*h),shine=max(0,-.33*a-.86*b+.389*h),rim=max(0,.85*a+.46*b+.25*h)
+ let v=.52+.63*l+.15*h+.34*rim**3+.1*(1-d)**3,sp=31*shine**14+9*(1-d)**4
+ if(M[i]===2){v=.59+.5*l+.42*sin(11*h+3*a)+.23*cos(16*a);sp=190*shine**19+70*rim**3}
+ else if(M[i]===1){v*=.25;sp*=.1}
+ else{if(M[i]===3)v*=.965;if(i>=3417&&i<52249&&[0,6].includes((i-3417)%7))v*=.49
+ if(V[k+1]<-.22&&V[k+2]>1&&V[k+2]<1.35&&abs(V[k])<.76&&V[k+1]>-.318){
+ let shadow=abs(V[k+2]-1.04-.29*V[k]*V[k]);v*=.99-.39*max(0,1-shadow*10)}
+ }
+ points[j+3]=v*(M[i]===2?254:151)+sp;points[j+4]=v*(M[i]===2?184:135)+sp;points[j+5]=v*(M[i]===2?72:95)+sp
+}
+for(let k=0;k<F.length;k+=3){
+ if(focus>=0&&G[F[k]]!==focus)continue;let a=F[k]*6,b=F[k+1]*6,d=F[k+2]*6,P=points,x=P[a],y=P[a+1],x1=P[b],x2=P[d],y1=P[b+1],y2=P[d+1],dx=x1-x,dy=y1-y,ex=x2-x,ey=y2-y,det=dx*ey-dy*ex
+ if(abs(det)<.0001)continue
+ let lo=max(0,Math.ceil(min(x,x1,x2))),hi=min(W-1,max(x,x1,x2)),top=max(0,Math.ceil(min(y,y1,y2))),bottom=min(W-1,max(y,y1,y2))
+ for(let r=top;r<=bottom;r++)for(let col=lo;col<=hi;col++){
+ let u=((col-x)*ey-(r-y)*ex)/det,v=((r-y)*dx-(col-x)*dy)/det,w=1-u-v
+ if(u<-.0001||v<-.0001||w<-.0001)continue
+ let t=r*W+col,dep=w*P[a+2]+u*P[b+2]+v*P[d+2]
+ if(dep<=Z[t])continue
+ Z[t]=dep;if(hit)hit[t]=G[F[k]]+1
+ let grain=((t*17357%103)-51)*.073
+ for(let j=3;j<6;j++)out[4*t+j-3]=w*P[a+j]+u*P[b+j]+v*P[d+j]+grain
+ out[t*4+3]=255
+ }
+}
+return out
+}
+
+function gpuBag(canvas,m){
+ const T=THREE,renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'}),scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,30)
+ camera.position.z=6
+ const geo=new T.BufferGeometry()
+ for(const [key,data,n] of [['position',m.V,3],['normal',m.N,3],['part',m.G,1],['kind',m.M,1],['edge',m.M.map((_,i)=>i>=3417&&i<52249&&[0,6].includes((i-3417)%7)?1:0),1]])geo.setAttribute(key,new T.BufferAttribute(data,n))
+ geo.setIndex(new T.BufferAttribute(m.F,1))
+ const params={spin:{value:0},pitch:{value:0},amount:{value:0},chosen:{value:-1}}
+ const material=new T.ShaderMaterial({side:T.DoubleSide,uniforms:params,
+ vertexShader:`
+ attribute float part,kind,edge;
+ uniform float spin,pitch,amount,chosen;
+ varying vec3 normalV,pointV;
+ varying float typeV,edgeV;
+ void main(){
+ float c=cos(spin),s=sin(spin),q=sin(pitch),p=cos(pitch);
+ vec3 pos=position;
+ float scale;
+ if(chosen<0.){
+ pos.y-=amount*(part==2.?.51:part==3.?1.14:0.);
+ pos.z-=1.04+amount*(part==1.?-.28:.24);
+ scale=.409-.092*amount;
+ }else{
+ pos.y-=part==0.?0.:part==1.?.07:part==2.?-.39:-.46;
+ pos.z-=part==0.?.72:part==1.?1.74:part==2.?1.16:1.096;
+ scale=part==0.?.42:part==1.?.8:part==2.?.59:1.75;
+ }
+ float y=s*pos.x+c*pos.y;
+ float depth=-y*p+pos.z*q;
+ vec2 xy=vec2(c*pos.x-s*pos.y,pos.z*p+y*q)*scale*2.*(1.+.05*depth);
+ gl_Position=vec4(xy,-depth*.32,1.);
+ if(chosen>=0.&&part!=chosen)gl_Position=vec4(3.,3.,3.,1.);
+ normalV=vec3(c*normal.x-s*normal.y,s*normal.x+c*normal.y,normal.z);
+ pointV=position;typeV=kind;edgeV=edge;
+ }`,
+ fragmentShader:`
+ varying vec3 normalV,pointV;
+ varying float typeV,edgeV;
+ uniform float pitch,amount,chosen;
+ void main(){
+ vec3 n=normalize(normalV);
+ float d=dot(n,vec3(0.,-cos(pitch),sin(pitch)));
+ if(d<0.)n=-n;
+ float l=max(0.,dot(n,vec3(-.52,-.53,.67))),shine=max(0.,dot(n,vec3(-.33,-.86,.389))),rim=max(0.,dot(n,vec3(.85,.46,.25)));
+ float v=.52+.63*l+.15*n.z+.34*pow(rim,3.)+.1*pow(max(0.,1.-abs(d)),3.);
+ float sp=31.*pow(shine,14.)+9.*pow(max(0.,1.-abs(d)),4.);
+ vec3 base=vec3(151.,135.,95.);
+ if(abs(typeV-2.)<.2){
+ base=vec3(254.,184.,72.);
+ v=.59+.5*l+.42*sin(11.*n.z+3.*n.x)+.23*cos(16.*n.x);
+ sp=190.*pow(shine,19.)+70.*pow(rim,3.);
+ }else if(abs(typeV-1.)<.2){v*=.25;sp*=.1;}
+ else{
+ v*=1.-.55*edgeV;
+ if(typeV>2.5)v*=.965;
+ if(pointV.y<-.22&&pointV.y>-.318&&abs(pointV.x)<.76&&chosen<0.){
+ float sh=abs(pointV.z-1.04-.29*pointV.x*pointV.x);
+ v*=1.-.41*(1.-amount)*max(0.,1.-sh*10.);
+ }}
+ float textureNoise=fract(sin(dot(floor(pointV*700.),vec3(12.98,78.23,31.67)))*43758.54)-.5;
+ gl_FragColor=vec4((base*v+sp+textureNoise*6.)/255.,1.);
+ }`})
+ const obj=new T.Mesh(geo,material);obj.frustumCulled=false;scene.add(obj)
+ renderer.debug.onShaderError=()=>{throw Error('shader')}
+ return (angle,size,tilt,spread,focus)=>{
+ if(canvas.width!==size)renderer.setSize(size,size,false)
+ params.spin.value=angle;params.pitch.value=tilt;params.amount.value=spread;params.chosen.value=focus
+ renderer.render(scene,camera)
+ }
+}
+
+let sceneBag,gpu,angle=.36,pitch=.14,expl=0,focusPart=-1,dragBag=null,anim=0,last=0,autoBag=true,voiceOn=false
+const viewer=document.querySelector('#atelier'),slider=document.querySelector('#spread'),partBtns=[...document.querySelectorAll('.parts button')],speaker=document.querySelector('#narrate')
+let cv=document.querySelector('#object3d')
+const words=[['Düğümlü El Çantası','Zeytin yeşili örgü ve altın rengi düğüm. Parçalara dokunun veya kaydırarak ayırın.'],['Örgü gövde','Çapraz şeritler gövdeyi sarıyor. Örgünün yönü değiştikçe ışık da yüzeyde yer değiştiriyor.'],['Yuvarlak sap','Kısa, kavisli sap çantayı elde taşımak için tasarlanmış. Yuvarlak formu gövdenin düz çizgilerini dengeliyor.'],['Örgü kordon','İki yandaki halkalardan geçen örgü kordon, ön yüzdeki düğüme doğru inceliyor.'],['Altın rengi düğüm','Kordonun iki ucunu buluşturan kıvrımlar, ışığı farklı açılardan yakalıyor.']]
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+if(!('speechSynthesis' in window))speaker.hidden=true
+function speakBag(){
+ if(!('speechSynthesis' in window))return
+ speechSynthesis.cancel()
+ if(!voiceOn)return
+ let u=new SpeechSynthesisUtterance(words[focusPart+1].join('. '));u.lang='tr-TR';u.rate=.92
+ u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error)){voiceOn=false;speaker.textContent='Ses kullanılamıyor';speaker.setAttribute('aria-pressed',false)}}
+ speechSynthesis.speak(u)
+}
+speaker.onclick=()=>{voiceOn=!voiceOn;speaker.textContent='Sesli anlatım · '+(voiceOn?'Açık':'Kapalı');speaker.setAttribute('aria-pressed',voiceOn);speakBag()}
+function captionBag(){
+ document.querySelector('#piece').textContent=words[focusPart+1][0]
+ document.querySelector('#note').textContent=words[focusPart+1][1]
+ partBtns.forEach((b,i)=>b.setAttribute('aria-pressed',focusPart===i))
+}
+function paintBag(){
+ if(!viewer.open||!sceneBag)return
+ const size=Math.min(1100,Math.floor(cv.clientWidth*Math.min(2,devicePixelRatio)))
+ if(gpu){try{gpu(angle,size,pitch,expl,focusPart);return}catch{gpu=null;let copy=cv.cloneNode();cv.replaceWith(copy);cv=copy;bindBag()}}
+ let res=dragBag||autoBag?346:Math.min(740,size)
+ cv.width=cv.height=res
+ cv.getContext('2d').putImageData(new ImageData(renderBag(sceneBag,angle,res,pitch,expl,focusPart),res,res),0,0)
+}
+function animateBag(t){
+ if(!viewer.open||!autoBag)return
+ if(t-last>(gpu?32:84)){angle+=Math.min(110,t-last)*.00019;last=t;paintBag()}
+ anim=requestAnimationFrame(animateBag)
+}
+function halt(){autoBag=false;cancelAnimationFrame(anim)}
+function resetBag(){
+ halt();expl=0;slider.value=0;focusPart=-1;angle=.36;pitch=.14;captionBag();paintBag()
+ if(voiceOn)speechSynthesis.cancel()
+ autoBag=!reduce;last=performance.now();if(autoBag)anim=requestAnimationFrame(animateBag)
+}
+function openBag(){
+ if(modal.open)modal.close()
+ viewer.showModal();viewer.scrollTop=0
+ if(!sceneBag){
+ sceneBag=makeBag()
+ if(window.THREE)try{gpu=gpuBag(cv,sceneBag)}catch{let copy=cv.cloneNode();cv.replaceWith(copy);cv=copy;bindBag()}
+ }
+ resetBag()
+}
+function separate(val){
+ halt();let prev=focusPart
+ focusPart=-1;expl=Math.max(0,Math.min(1,val/100));slider.value=expl*100
+ angle=.26+expl*.61;pitch=.13+.075*expl;captionBag();paintBag()
+ if(prev>=0&&voiceOn)speechSynthesis.cancel()
+}
+slider.oninput=()=>separate(+slider.value)
+function turnBy(x){halt();angle+=x;paintBag()}
+function selectBag(i){
+ halt()
+ if(focusPart===i||i<0){separate(expl*100);return}
+ focusPart=i;angle=.17;pitch=.11;captionBag();paintBag();speakBag()
+}
+partBtns.forEach((b,i)=>b.onclick=()=>selectBag(i))
+function bindBag(){
+ cv.onpointerdown=e=>{halt();cv.setPointerCapture(e.pointerId);dragBag={x:e.clientX,y:e.clientY,a:angle,p:pitch,m:false}}
+ cv.onpointermove=e=>{
+ if(!dragBag)return
+ let dx=e.clientX-dragBag.x,dy=e.clientY-dragBag.y
+ if(Math.hypot(dx,dy)>4)dragBag.m=true
+ if(!dragBag.m)return
+ angle=dragBag.a+dx*5/cv.clientWidth;pitch=Math.min(.55,Math.max(-.36,dragBag.p+dy*.004));paintBag()
+ }
+ cv.onpointerup=e=>{
+ if(!dragBag)return
+ let move=dragBag.m;dragBag=null
+ if(move){paintBag();return}
+ if(focusPart>=0){separate(expl*100);return}
+ let rect=cv.getBoundingClientRect(),n=360,hit=new Uint8Array(n*n)
+ renderBag(sceneBag,angle,n,pitch,expl,-1,hit)
+ let x=Math.floor((e.clientX-rect.left)*n/rect.width),y=Math.floor((e.clientY-rect.top)*n/rect.height),i=hit[y*n+x]
+ if(i)selectBag(i-1)
+ }
+ cv.onpointercancel=()=>{dragBag=null;paintBag()}
+ cv.onwheel=e=>{e.preventDefault();separate(+slider.value+Math.sign(e.deltaY)*Math.min(12,Math.abs(e.deltaY)*.2)) }
+ cv.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();if(e.key==='ArrowLeft'||e.key==='ArrowRight')turnBy(e.key==='ArrowLeft'?-.4:.4);else separate(+slider.value+(e.key==='ArrowDown'?10:-10))}}
+}
+bindBag()
+viewer.onclose=()=>{halt();dragBag=null;if(voiceOn)speechSynthesis.cancel()}
+window.addEventListener('resize',paintBag)
+
+</script>
